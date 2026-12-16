@@ -1,19 +1,19 @@
-{% set version = "1.9-50" %}
+{% set version = "1.9-62" %}
 {% set posix = 'm2-' if win else '' %}
 
 package:
   name: r-terra
-  version: "{{ version|replace('-', '_') }}"
+  version: {{ version|replace('-', '_') }}
 
 source:
   url:
     - {{ cran_mirror }}/src/contrib/terra_{{ version }}.tar.gz
     - {{ cran_mirror }}/src/contrib/Archive/terra/terra_{{ version }}.tar.gz
-  sha256: 377472faea33107c727f6e137f4df2d9f2e7112eef696250305ae51642c609aa
+  sha256: 1d59036b081bc85dab22b1cdd9025daee493acd328556bb437e57e012a66292c
 
 build:
   skip: true  # [win or ppc64le]
-  number: 2
+  number: 0
   rpaths:
     - lib/R/lib/
     - lib/
